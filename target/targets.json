@@ -5,11 +5,6 @@
     "status": "Planned"
   },
   {
-    "name": "OBrowser",
-    "description": "It's ODS-os Browser and You can use the Windows and Android",
-    "status": "Done"
-  },
-  {
     "name": "Biki",
     "description": "It's AI Core for ODS-os and have Orb and don't have ChatBox and Biki work this : STT->Model->TTS and Biki can the search and have System control.",
     "status": "in-progress"
@@ -27,6 +22,6 @@
   {
     "name": "Msh",
     "description":"Msh or Monkey Shell it's Alternative for all shell for example : Bash,Zsh and Fish.",
-    "status": "Done"
+    "status": "Planned"
   }
 ]
