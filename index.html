@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ODS — Open Developers Source</title>
+  <meta name="description" content="ODS — Open Developers Source. A from-scratch operating system and the tools around it, built in the open. Still pre-MVP.">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="index.css">
 </head>
@@ -12,6 +14,7 @@
     <div class="container">
       <a href="index.html" class="logo">ODS<span>.</span></a>
       <nav>
+        <a href="index.html" class="active">Home</a>
         <a href="archive/arch.html">Archive</a>
         <a href="contribute/contri.html">Contribute</a>
         <a href="olang/olang.html">Olang</a>
@@ -23,8 +26,18 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <div class="terminal">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="badge badge-warning">pre-MVP</span>
+          <h1>An operating system, built in the open.</h1>
+          <p class="lead">ODS is a from-scratch operating system and the tools around it — the Olang language, the Biki AI core, the 6.7 desktop shell, the Ycode IDE and the Msh shell. It is developed in public and is still pre-MVP: nothing has been released yet.</p>
+          <div class="hero-actions">
+            <a href="target/trget.html" class="btn btn-primary">See the roadmap</a>
+            <a href="contribute/contri.html" class="btn btn-ghost">Contribute</a>
+          </div>
+        </div>
+
+        <div class="terminal hero-terminal">
           <div class="terminal-header">
             <div class="terminal-dot red"></div>
             <div class="terminal-dot yellow"></div>
@@ -40,35 +53,42 @@
             <div><span class="typed" id="typed-line"></span><span class="cursor" id="cursor"></span></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="hero-nav">
-          <div class="card-grid">
-            <a href="archive/arch.html" class="card">
-              <h3>Archive</h3>
-              <p>Browse packages, releases, and version history.</p>
-              <span class="badge">packages</span>
-            </a>
-            <a href="contribute/contri.html" class="card">
-              <h3>Contribute</h3>
-              <p>Build from source, submit patches, and join the community.</p>
-              <span class="badge">open source</span>
-            </a>
-            <a href="olang/olang.html" class="card">
-              <h3>Olang</h3>
-              <p>Language reference, syntax, and standard library.</p>
-              <span class="badge">docs</span>
-            </a>
-            <a href="os_download/os_download.html" class="card">
-              <h3>Download</h3>
-              <p>Get the latest ISO for x86_64, ARM, and RISC-V.</p>
-              <span class="badge badge-success">stable</span>
-            </a>
-            <a href="target/trget.html" class="card">
-              <h3>Roadmap</h3>
-              <p>Track the status of ODS-OS software components.</p>
-              <span class="badge">compatibility</span>
-            </a>
-          </div>
+    <section class="explore">
+      <div class="container">
+        <div class="explore-head">
+          <h2>Explore</h2>
+          <p>Everything the project publishes lives here — packages, sources, documentation and status.</p>
+        </div>
+
+        <div class="card-grid">
+          <a href="archive/arch.html" class="card">
+            <span class="badge">packages</span>
+            <h3>Archive</h3>
+            <p>Browse packages, releases, and version history.</p>
+          </a>
+          <a href="contribute/contri.html" class="card">
+            <span class="badge">open source</span>
+            <h3>Contribute</h3>
+            <p>Build from source, submit patches, and join the community.</p>
+          </a>
+          <a href="olang/olang.html" class="card">
+            <span class="badge">docs</span>
+            <h3>Olang</h3>
+            <p>Language reference, syntax, and standard library.</p>
+          </a>
+          <a href="os_download/os_download.html" class="card">
+            <span class="badge badge-warning">pre-MVP</span>
+            <h3>Download</h3>
+            <p>No builds yet — the project is still in development.</p>
+          </a>
+          <a href="target/trget.html" class="card">
+            <span class="badge">status</span>
+            <h3>Roadmap</h3>
+            <p>Track the status of ODS-OS software components.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -80,7 +100,6 @@
     </div>
   </footer>
 
-  
   <script src="index.js"></script>
 </body>
 </html>
