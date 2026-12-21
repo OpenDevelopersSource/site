@@ -3,8 +3,8 @@
    Loaded in <head> of every page, without defer, so the theme is set before
    first paint (no flash of the wrong theme).
    Theme order of preference: saved choice → system preference → dark.
-   Also handles: mobile nav toggle, scroll-reveal animation, the header
-   glass state on scroll and the decorative glass cube behind the page.
+   Also handles: mobile nav toggle, scroll-reveal animation and the header
+   glass state on scroll.
    ========================================================================== */
 
 (function () {
@@ -202,97 +202,11 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* 7. decorative glass cube behind the page, seen through the glass panels */
-  function setupCube() {
-    if (document.querySelector('.cube-layer')) return;
-
-    var layer = document.createElement('div');
-    layer.className = 'cube-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML =
-      '<div class="cube-showcase">' +
-        '<div class="cube-scene">' +
-          '<div class="cube">' +
-            '<div class="cube-face cube-face--front"></div>' +
-            '<div class="cube-face cube-face--right"></div>' +
-            '<div class="cube-face cube-face--back"></div>' +
-            '<div class="cube-face cube-face--left"></div>' +
-            '<div class="cube-face cube-face--top"></div>' +
-            '<div class="cube-face cube-face--bottom"></div>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(layer);
-
-    var cube = layer.querySelector('.cube');
-    var BASE_X = -18;
-    var BASE_Y = -32;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduce || typeof window.requestAnimationFrame !== 'function') {
-      cube.style.transform = 'rotateX(' + BASE_X + 'deg) rotateY(' + BASE_Y + 'deg)';
-      return;
-    }
-
-    /* lighter motion on phones: slower turn and 30 frames per second */
-    var small = window.matchMedia('(max-width: 640px)').matches;
-    var minStep = small ? 33 : 0;
-    var speed = small ? 7 : 12;
-
-    var pointerX = 0;
-    var pointerY = 0;
-    var smoothX = 0;
-    var smoothY = 0;
-    var spin = BASE_Y;
-    var last = 0;
-    var lastPaint = 0;
-
-    window.addEventListener(
-      'pointermove',
-      function (event) {
-        var w = window.innerWidth || 1;
-        var h = window.innerHeight || 1;
-        pointerX = Math.max(-1, Math.min(1, (event.clientX / w) * 2 - 1));
-        pointerY = Math.max(-1, Math.min(1, (event.clientY / h) * 2 - 1));
-      },
-      { passive: true }
-    );
-
-    var frame = function (now) {
-      window.requestAnimationFrame(frame);
-      if (document.hidden) {
-        last = 0;
-        return;
-      }
-      if (minStep && now - lastPaint < minStep) return;
-      if (!last) last = now;
-
-      var dt = Math.min(0.08, (now - last) / 1000);
-      last = now;
-      lastPaint = now;
-
-      spin = (spin + speed * dt) % 360;
-
-      /* frame-rate independent easing toward the pointer */
-      var ease = 1 - Math.pow(0.0015, dt);
-      smoothX += (pointerX - smoothX) * ease;
-      smoothY += (pointerY - smoothY) * ease;
-
-      var rx = BASE_X - smoothY * 9;
-      var ry = spin + smoothX * 12;
-      cube.style.transform =
-        'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-    };
-
-    window.requestAnimationFrame(frame);
-  }
-
   function init() {
     buildToggle();
     setupNav();
     setupReveal();
     setupHeaderScroll();
-    setupCube();
   }
 
   if (document.readyState === 'loading') {
