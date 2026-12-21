@@ -4,41 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contribute — ODS</title>
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="contri.css">
 </head>
 <body>
   <header>
-    <div class="container">
+    <div class="container header-inner">
       <a href="../index.html" class="logo">ODS<span>.</span></a>
-      <nav>
+      <nav id="site-nav" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../archive/arch.html">Archive</a>
+        <a href="contri.html" class="active">Contribute</a>
         <a href="../olang/olang.html">Olang</a>
         <a href="../os_download/os_download.html">Download</a>
         <a href="../target/trget.html">Roadmap</a>
-        <a href="contri.html" class="active">Contribute</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="contribute">
       <div class="container">
-        <div class="contribute-intro">
+        <div class="page-head contribute-intro reveal">
+          <span class="badge">open source</span>
           <h1>Contribute</h1>
-          <p>Choose how you want to get involved with ODS.</p>
+          <p class="lead">Choose how you want to get involved with ODS.</p>
         </div>
 
         <div class="paths">
-          <div class="path-card">
+          <div class="path-card reveal">
+            <span class="path-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6M10 21h4"></path>
+                <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4.9 1.1.9 1.8V16h5.2v-.3c0-.7.3-1.4.9-1.8A6 6 0 0 0 12 3z"></path>
+              </svg>
+            </span>
             <h2>I have an idea</h2>
             <p>Suggest a feature, report a design issue, or propose a language change. No account required — just open a discussion.</p>
             <a href="https://github.com/OpenDevelopersSource/" target="_blank" rel="noopener" class="btn btn-primary">Open Ideas Discussion</a>
           </div>
 
-          <div class="path-card">
+          <div class="path-card reveal" style="--reveal-delay: 100ms">
+            <span class="path-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"></path>
+              </svg>
+            </span>
             <h2>I want to build</h2>
             <p>Contribute code, fix bugs, or work on the core. You will need a GitHub account to join the contributors chat.</p>
 
@@ -71,6 +90,9 @@
 
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">ODS<span>.</span></a>
+      </div>
       <p>ODS is open source software, released under the MIT License.</p>
     </div>
   </footer>
