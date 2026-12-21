@@ -1,14 +1,18 @@
 /* ==========================================================================
-   ODS — theme switch
+   ODS — shared behaviour
    Loaded in <head> of every page, without defer, so the theme is set before
    first paint (no flash of the wrong theme).
-   Order of preference: saved choice → system preference → dark.
+   Theme order of preference: saved choice → system preference → dark.
+   Also handles: mobile nav toggle and scroll-reveal animation.
    ========================================================================== */
 
 (function () {
   var STORAGE_KEY = 'ods-theme';
   var root = document.documentElement;
   var media = window.matchMedia('(prefers-color-scheme: light)');
+
+  /* lets CSS hide reveal elements only when scripts run */
+  root.classList.add('has-js');
 
   function saved() {
     try {
@@ -60,12 +64,14 @@
     media.addListener(onSystemChange);
   }
 
-  /* 3. the switch itself, placed in the header nav of every page */
+  /* 3. the switch itself, placed in the header of every page */
   function buildToggle() {
     if (document.querySelector('.theme-toggle')) return;
 
+    var actions = document.querySelector('header .header-actions');
     var nav = document.querySelector('header nav') || document.querySelector('header .container');
-    if (!nav) return;
+    var target = actions || nav;
+    if (!target) return;
 
     var button = document.createElement('button');
     button.type = 'button';
@@ -85,13 +91,103 @@
       apply(next);
     });
 
-    nav.appendChild(button);
+    if (actions) {
+      var navToggle = actions.querySelector('.nav-toggle');
+      if (navToggle) {
+        actions.insertBefore(button, navToggle);
+      } else {
+        actions.appendChild(button);
+      }
+    } else {
+      target.appendChild(button);
+    }
     apply(root.getAttribute('data-theme') || systemTheme());
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', buildToggle);
-  } else {
+  /* 4. mobile navigation */
+  function setupNav() {
+    var header = document.querySelector('header');
+    var toggle = document.querySelector('.nav-toggle');
+    if (!header || !toggle) return;
+
+    var nav = header.querySelector('nav');
+
+    function setOpen(open) {
+      header.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!header.classList.contains('nav-open'));
+    });
+
+    if (nav) {
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      if (header.classList.contains('nav-open') && !header.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setOpen(false);
+    });
+
+    var wide = window.matchMedia('(min-width: 861px)');
+    var onWide = function () {
+      if (wide.matches) setOpen(false);
+    };
+    if (typeof wide.addEventListener === 'function') {
+      wide.addEventListener('change', onWide);
+    } else if (typeof wide.addListener === 'function') {
+      wide.addListener(onWide);
+    }
+  }
+
+  /* 5. scroll reveal */
+  function setupReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver !== 'function') {
+      Array.prototype.forEach.call(items, function (item) {
+        item.classList.add('is-visible');
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    Array.prototype.forEach.call(items, function (item) {
+      observer.observe(item);
+    });
+  }
+
+  function init() {
     buildToggle();
+    setupNav();
+    setupReveal();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
