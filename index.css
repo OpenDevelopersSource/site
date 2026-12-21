@@ -1,44 +1,17 @@
 /* Home page only. Tokens and shared components live in shared.css. */
 
-.hero {
-  padding-top: var(--space-xl);
-  padding-bottom: var(--space-xl);
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-2xl);
-  padding-top: var(--space-xl);
-  padding-bottom: var(--space-xl);
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
-}
-
-.hero-copy h1 {
-  margin: 0;
-  font-size: clamp(2.05rem, 1.1rem + 3.1vw, 3.15rem);
-  letter-spacing: -0.035em;
-}
-
-.hero-copy .lead {
-  font-size: 1.06rem;
-  line-height: 1.7;
-  max-width: 50ch;
-  margin: 0;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 20%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 20%, transparent 72%);
 }
 
 .hero-terminal {
@@ -46,66 +19,124 @@
   min-width: 0;
 }
 
-.hero-terminal::after {
+.hero-terminal::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-lg);
+  inset: -12% -10%;
+  z-index: -1;
   pointer-events: none;
-  background: linear-gradient(160deg, var(--accent-soft), transparent 55%);
+  background: radial-gradient(50% 50% at 50% 45%, var(--accent-shadow), transparent 70%);
+  opacity: 0.35;
+  filter: blur(24px);
 }
 
+.hero-terminal .terminal {
+  border-color: var(--border-strong);
+}
+
+/* stack strip */
+
+.stack {
+  padding: 0 0 var(--space-md);
+}
+
+.stack-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.stack-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stack-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.stack-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.stack-list li:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.stack-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-strong);
+}
+
+.stack-role {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* explore */
+
 .explore {
-  padding-top: var(--space-xl);
+  padding-top: var(--space-2xl);
   padding-bottom: var(--space-md);
 }
 
 .explore-head {
-  max-width: 56ch;
+  max-width: 60ch;
   margin-bottom: var(--space-xl);
 }
 
+.section-label {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .explore-head h2 {
-  margin-bottom: var(--space-sm);
+  margin-bottom: 0.65rem;
 }
 
 .explore-head p {
   margin: 0;
-  font-size: 0.975rem;
-}
-
-@media (max-width: 900px) {
-  .hero {
-    padding-top: var(--space-md);
-  }
-
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-xl);
-    padding-top: var(--space-lg);
-    padding-bottom: var(--space-lg);
-  }
+  font-size: 1rem;
 }
 
 @media (max-width: 640px) {
-  .hero-copy {
-    gap: var(--space-sm);
+  .hero-terminal::before {
+    inset: -8%;
   }
 
-  .hero-copy .lead {
-    font-size: 1rem;
+  .explore {
+    padding-top: var(--space-xl);
   }
 
-  .hero-actions {
-    width: 100%;
-  }
-
-  .hero-actions .btn {
-    flex: 1 1 auto;
-  }
-
-  .terminal-body {
-    padding: var(--space-md);
-    font-size: 0.78rem;
+  .explore-head {
+    margin-bottom: var(--space-lg);
   }
 }

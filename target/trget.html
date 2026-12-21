@@ -4,15 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roadmap — ODS</title>
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="target.css">
 </head>
 <body>
   <header>
-    <div class="container">
+    <div class="container header-inner">
       <a href="../index.html" class="logo">ODS<span>.</span></a>
-      <nav>
+      <nav id="site-nav" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../archive/arch.html">Archive</a>
         <a href="../contribute/contri.html">Contribute</a>
@@ -20,18 +22,24 @@
         <a href="../os_download/os_download.html">Download</a>
         <a href="trget.html" class="active">Roadmap</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="target">
       <div class="container">
-        <div class="target-intro">
+        <div class="page-head target-intro reveal">
+          <span class="badge">status</span>
           <h1>Roadmap</h1>
-          <p>Track the status of ODS-OS software components. Green is complete, amber is in progress, gray is planned.</p>
+          <p class="lead">Track the status of ODS-OS software components. Green is complete, amber is in progress, gray is planned.</p>
         </div>
 
-        <div class="roadmap-table-wrap">
+        <div class="roadmap-table-wrap reveal">
           <table class="roadmap-table">
             <thead>
               <tr>
@@ -54,6 +62,9 @@
 
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">ODS<span>.</span></a>
+      </div>
       <p>Want to work on something? See <a href="../contribute/contri.html">Contribute</a>.</p>
     </div>
   </footer>

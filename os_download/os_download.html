@@ -4,47 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download — ODS</title>
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="os_download.css">
 </head>
 <body>
   <header>
-    <div class="container">
+    <div class="container header-inner">
       <a href="../index.html" class="logo">ODS<span>.</span></a>
-      <nav>
+      <nav id="site-nav" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../archive/arch.html">Archive</a>
         <a href="../contribute/contri.html">Contribute</a>
         <a href="../olang/olang.html">Olang</a>
-        <a href="../target/trget.html">Roadmap</a>
         <a href="os_download.html" class="active">Download</a>
+        <a href="../target/trget.html">Roadmap</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="download">
       <div class="container">
-        <div class="download-intro">
+        <div class="page-head download-intro reveal">
+          <span class="badge badge-warning">pre-MVP</span>
           <h1>Download</h1>
-          <p>ODS-OS has not been released yet. The project is still pre-MVP. Follow progress on the <a href="../target/trget.html">Roadmap</a> page.</p>
+          <p class="lead">ODS-OS has not been released yet. The project is still pre-MVP. Follow progress on the <a href="../target/trget.html">Roadmap</a> page.</p>
+          <div class="hero-actions">
+            <a href="../target/trget.html" class="btn btn-primary">View the roadmap</a>
+            <a href="../contribute/contri.html" class="btn btn-ghost">Contribute</a>
+          </div>
         </div>
 
-        <div class="download-not-released">
-          <div class="terminal">
-            <div class="terminal-header">
-              <div class="terminal-dot red"></div>
-              <div class="terminal-dot yellow"></div>
-              <div class="terminal-dot green"></div>
-              <div class="terminal-title">status</div>
-            </div>
-            <div class="terminal-body">
-              <div class="output">No builds available yet.</div>
-              <div class="output">Current phase: pre-MVP development</div>
-              <div class="output">Check the Roadmap for component status.</div>
+        <div class="download-grid">
+          <div class="download-not-released reveal">
+            <div class="terminal">
+              <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <div class="terminal-title">status</div>
+              </div>
+              <div class="terminal-body">
+                <div><span class="prompt">root@ods:~$</span> <span class="command">ods release --latest</span></div>
+                <div class="output">No builds available yet.</div>
+                <div class="output">Current phase: pre-MVP development</div>
+                <div class="output">Check the Roadmap for component status.</div>
+                <div><span class="prompt">root@ods:~$</span> <span class="cursor"></span></div>
+              </div>
             </div>
           </div>
+
+          <aside class="status-card reveal" style="--reveal-delay: 100ms" aria-label="Release status">
+            <h2>Release status</h2>
+            <ul class="status-list">
+              <li><span>Phase</span><strong>pre-MVP</strong></li>
+              <li><span>Builds</span><strong>None yet</strong></li>
+              <li><span>License</span><strong>MIT</strong></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
@@ -52,10 +77,11 @@
 
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">ODS<span>.</span></a>
+      </div>
       <p>ODS is open source software, released under the MIT License.</p>
     </div>
   </footer>
-
-  <script src="os_download.js"></script>
 </body>
 </html>

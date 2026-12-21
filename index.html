@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ODS — Open Developers Source</title>
   <meta name="description" content="ODS — Open Developers Source. A from-scratch operating system and the tools around it, built in the open. Still pre-MVP.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
   <header>
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="logo">ODS<span>.</span></a>
-      <nav>
+      <nav id="site-nav" aria-label="Main">
         <a href="index.html" class="active">Home</a>
         <a href="archive/arch.html">Archive</a>
         <a href="contribute/contri.html">Contribute</a>
@@ -21,70 +23,96 @@
         <a href="os_download/os_download.html">Download</a>
         <a href="target/trget.html">Roadmap</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <span class="badge badge-warning">pre-MVP</span>
-          <h1>An operating system, built in the open.</h1>
+          <h1>An operating system, <span class="gradient-text">built in the open.</span></h1>
           <p class="lead">ODS is a from-scratch operating system and the tools around it — the Olang language, the Biki AI core, the 6.7 desktop shell, the Ycode IDE and the Msh shell. It is developed in public and is still pre-MVP: nothing has been released yet.</p>
           <div class="hero-actions">
             <a href="target/trget.html" class="btn btn-primary">See the roadmap</a>
             <a href="contribute/contri.html" class="btn btn-ghost">Contribute</a>
           </div>
+          <p class="hero-meta">
+            <span>Open source</span>
+            <span>MIT License</span>
+            <span>No releases yet</span>
+          </p>
         </div>
 
-        <div class="terminal hero-terminal">
-          <div class="terminal-header">
-            <div class="terminal-dot red"></div>
-            <div class="terminal-dot yellow"></div>
-            <div class="terminal-dot green"></div>
-            <div class="terminal-title">boot — root@ods</div>
-          </div>
-          <div class="terminal-body">
-            <div><span class="prompt">root@ods:~$</span> <span class="command">ods init</span></div>
-            <div class="output">Initializing Kernel...</div>
-            <div class="output">Loading kernel modules... [OK]</div>
-            <div class="output">Starting system services... [OK]</div>
-            <div class="output"></div>
-            <div><span class="typed" id="typed-line"></span><span class="cursor" id="cursor"></span></div>
+        <div class="hero-terminal reveal" style="--reveal-delay: 120ms">
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dot red"></div>
+              <div class="terminal-dot yellow"></div>
+              <div class="terminal-dot green"></div>
+              <div class="terminal-title">boot — root@ods</div>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">root@ods:~$</span> <span class="command">ods init</span></div>
+              <div class="output">Initializing Kernel...</div>
+              <div class="output">Loading kernel modules... [OK]</div>
+              <div class="output">Starting system services... [OK]</div>
+              <div class="output"></div>
+              <div><span class="typed" id="typed-line"></span><span class="cursor" id="cursor"></span></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="stack" aria-label="Parts of ODS">
+      <div class="container stack-inner reveal">
+        <span class="stack-label">Inside ODS</span>
+        <ul class="stack-list">
+          <li><span class="stack-name">Olang</span><span class="stack-role">language</span></li>
+          <li><span class="stack-name">Biki</span><span class="stack-role">AI core</span></li>
+          <li><span class="stack-name">6.7</span><span class="stack-role">desktop shell</span></li>
+          <li><span class="stack-name">Ycode</span><span class="stack-role">IDE</span></li>
+          <li><span class="stack-name">Msh</span><span class="stack-role">shell</span></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="explore">
       <div class="container">
-        <div class="explore-head">
-          <h2>Explore</h2>
-          <p>Everything the project publishes lives here — packages, sources, documentation and status.</p>
+        <div class="explore-head reveal">
+          <span class="section-label">Explore</span>
+          <h2>Everything the project publishes, in one place.</h2>
+          <p>Packages, sources, documentation and status — all built in the open.</p>
         </div>
 
         <div class="card-grid">
-          <a href="archive/arch.html" class="card">
+          <a href="archive/arch.html" class="card reveal">
             <span class="badge">packages</span>
             <h3>Archive</h3>
             <p>Browse packages, releases, and version history.</p>
           </a>
-          <a href="contribute/contri.html" class="card">
+          <a href="contribute/contri.html" class="card reveal" style="--reveal-delay: 70ms">
             <span class="badge">open source</span>
             <h3>Contribute</h3>
             <p>Build from source, submit patches, and join the community.</p>
           </a>
-          <a href="olang/olang.html" class="card">
+          <a href="olang/olang.html" class="card reveal" style="--reveal-delay: 140ms">
             <span class="badge">docs</span>
             <h3>Olang</h3>
             <p>Language reference, syntax, and standard library.</p>
           </a>
-          <a href="os_download/os_download.html" class="card">
+          <a href="os_download/os_download.html" class="card reveal" style="--reveal-delay: 70ms">
             <span class="badge badge-warning">pre-MVP</span>
             <h3>Download</h3>
             <p>No builds yet — the project is still in development.</p>
           </a>
-          <a href="target/trget.html" class="card">
+          <a href="target/trget.html" class="card reveal" style="--reveal-delay: 140ms">
             <span class="badge">status</span>
             <h3>Roadmap</h3>
             <p>Track the status of ODS-OS software components.</p>
@@ -96,6 +124,9 @@
 
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">ODS<span>.</span></a>
+      </div>
       <p>ODS is open source</p>
     </div>
   </footer>

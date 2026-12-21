@@ -1,16 +1,17 @@
+/* Roadmap page only. Tokens and shared components live in shared.css. */
+
 .target-intro {
   max-width: 720px;
-  margin-bottom: var(--space-2xl);
-}
-
-.target-intro h1 {
-  margin-bottom: var(--space-md);
 }
 
 .roadmap-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
   margin-bottom: var(--space-xl);
 }
 
@@ -27,19 +28,24 @@
 
 .roadmap-table th {
   text-align: left;
-  padding: var(--space-md) var(--space-lg);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.8rem;
+  padding: 1rem 1.35rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .roadmap-table td {
-  padding: var(--space-md) var(--space-lg);
+  padding: 1.15rem 1.35rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+}
+
+.roadmap-table tbody tr {
+  transition: background-color 0.18s ease;
 }
 
 .roadmap-table tbody tr:last-child td {
@@ -47,19 +53,24 @@
 }
 
 .roadmap-table tbody tr:hover {
-  background: var(--surface);
+  background: var(--surface-hover);
 }
 
 .component-name {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--text);
+  color: var(--text-strong);
   white-space: nowrap;
 }
 
 .component-desc {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.roadmap-table td:last-child {
+  white-space: nowrap;
 }
 
 .target-empty {
@@ -69,9 +80,13 @@
 }
 
 @media (max-width: 640px) {
+  .roadmap-table {
+    min-width: 560px;
+  }
+
   .roadmap-table th,
   .roadmap-table td {
-    padding: var(--space-sm) var(--space-md);
+    padding: 0.8rem 1rem;
     font-size: 0.85rem;
   }
 }
