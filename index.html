@@ -49,21 +49,36 @@
           </p>
         </div>
 
-        <div class="hero-terminal reveal" style="--reveal-delay: 120ms">
-          <div class="terminal">
-            <div class="terminal-header">
-              <div class="terminal-dot red"></div>
-              <div class="terminal-dot yellow"></div>
-              <div class="terminal-dot green"></div>
-              <div class="terminal-title">boot — root@ods</div>
+        <div class="hero-stage reveal" style="--reveal-delay: 120ms">
+          <div class="cube-showcase" aria-hidden="true">
+            <div class="cube-scene">
+              <div class="cube" id="cube">
+                <div class="cube-face cube-face--front"><span class="gradient-text">ODS</span></div>
+                <div class="cube-face cube-face--right"><span>Olang</span></div>
+                <div class="cube-face cube-face--back"><span>Ycode</span></div>
+                <div class="cube-face cube-face--left"><span>Biki</span></div>
+                <div class="cube-face cube-face--top"><span>6.7 shell</span></div>
+                <div class="cube-face cube-face--bottom"><span>Msh</span></div>
+              </div>
             </div>
-            <div class="terminal-body">
-              <div><span class="prompt">root@ods:~$</span> <span class="command">ods init</span></div>
-              <div class="output">Initializing Kernel...</div>
-              <div class="output">Loading kernel modules... [OK]</div>
-              <div class="output">Starting system services... [OK]</div>
-              <div class="output"></div>
-              <div><span class="typed" id="typed-line"></span><span class="cursor" id="cursor"></span></div>
+          </div>
+
+          <div class="hero-terminal">
+            <div class="terminal">
+              <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <div class="terminal-title">boot — root@ods</div>
+              </div>
+              <div class="terminal-body">
+                <div><span class="prompt">root@ods:~$</span> <span class="command">ods init</span></div>
+                <div class="output">Initializing Kernel...</div>
+                <div class="output">Loading kernel modules... [OK]</div>
+                <div class="output">Starting system services... [OK]</div>
+                <div class="output"></div>
+                <div><span class="typed" id="typed-line"></span><span class="cursor" id="cursor"></span></div>
+              </div>
             </div>
           </div>
         </div>

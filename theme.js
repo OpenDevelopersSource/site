@@ -3,7 +3,8 @@
    Loaded in <head> of every page, without defer, so the theme is set before
    first paint (no flash of the wrong theme).
    Theme order of preference: saved choice → system preference → dark.
-   Also handles: mobile nav toggle and scroll-reveal animation.
+   Also handles: mobile nav toggle, scroll-reveal animation and the header
+   glass state on scroll.
    ========================================================================== */
 
 (function () {
@@ -179,10 +180,33 @@
     });
   }
 
+  /* 6. the glass header deepens a little once the page moves */
+  function setupHeaderScroll() {
+    var header = document.querySelector('header');
+    if (!header) return;
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   function init() {
     buildToggle();
     setupNav();
     setupReveal();
+    setupHeaderScroll();
   }
 
   if (document.readyState === 'loading') {
