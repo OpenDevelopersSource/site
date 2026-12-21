@@ -43,154 +43,6 @@
   transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
 }
 
-/* rotating 3D cube showpiece */
-
-.cube-showcase {
-  --cube-size: clamp(112px, 22vw, 164px);
-  --cube-half: calc(var(--cube-size) / 2);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 0.6rem 0 0.1rem;
-}
-
-.cube-showcase::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: calc(var(--cube-size) * 1.9);
-  height: calc(var(--cube-size) * 1.9);
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, var(--orb-1) 0%, transparent 68%);
-  filter: blur(30px);
-  opacity: 0.9;
-  animation: cube-halo 8s ease-in-out infinite alternate;
-}
-
-.cube-showcase::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: 50%;
-  width: calc(var(--cube-size) * 0.8);
-  height: 16px;
-  margin-left: calc(var(--cube-size) * -0.4);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, var(--cube-shadow), transparent 70%);
-  filter: blur(8px);
-  opacity: 0.85;
-  pointer-events: none;
-  animation: cube-shadow 6.5s ease-in-out infinite alternate;
-}
-
-@keyframes cube-halo {
-  from {
-    transform: scale(0.94);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.06);
-    opacity: 1;
-  }
-}
-
-@keyframes cube-shadow {
-  from {
-    transform: scale(0.92);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.04);
-    opacity: 0.9;
-  }
-}
-
-.cube-scene {
-  width: var(--cube-size);
-  height: var(--cube-size);
-  perspective: 760px;
-  animation: cube-float 6.5s ease-in-out infinite alternate;
-}
-
-@keyframes cube-float {
-  from {
-    transform: translate3d(0, 4px, 0);
-  }
-  to {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-.cube {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(-16deg) rotateY(-32deg);
-  will-change: transform;
-}
-
-.cube-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: clamp(0.72rem, 0.58rem + 0.7vw, 0.95rem);
-  letter-spacing: 0.01em;
-  color: var(--text-strong);
-  background: var(--cube-face-bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  box-shadow: inset 0 0 0 1px var(--cube-face-inner), inset 0 22px 34px -24px var(--card-highlight);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.cube-face::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 20%;
-  right: 20%;
-  height: 1px;
-  background: var(--accent-gradient);
-  opacity: 0.85;
-}
-
-.cube-face--front {
-  transform: translateZ(var(--cube-half));
-}
-
-.cube-face--back {
-  transform: rotateY(180deg) translateZ(var(--cube-half));
-}
-
-.cube-face--right {
-  transform: rotateY(90deg) translateZ(var(--cube-half));
-}
-
-.cube-face--left {
-  transform: rotateY(-90deg) translateZ(var(--cube-half));
-}
-
-.cube-face--top {
-  transform: rotateX(90deg) translateZ(var(--cube-half));
-}
-
-.cube-face--bottom {
-  transform: rotateX(-90deg) translateZ(var(--cube-half));
-}
-
 .hero-terminal .terminal {
   border-color: var(--border-strong);
 }
@@ -234,9 +86,11 @@
   padding: 0.42rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-edge);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
   transition: border-color 0.2s ease, transform 0.2s var(--ease);
 }
 
@@ -288,12 +142,6 @@
   font-size: 1rem;
 }
 
-@media (max-width: 900px) {
-  .cube-showcase {
-    --cube-size: clamp(116px, 30vw, 160px);
-  }
-}
-
 @media (max-width: 640px) {
   .hero-terminal::before {
     inset: -8%;
@@ -301,10 +149,6 @@
 
   .hero-stage {
     gap: var(--space-lg);
-  }
-
-  .cube-showcase {
-    --cube-size: clamp(108px, 32vw, 140px);
   }
 
   .explore {
