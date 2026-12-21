@@ -1,0 +1,21 @@
+/* Olang page only. Tokens and shared components live in shared.css. */
+
+.olang-hero .hero-terminal {
+  position: relative;
+  min-width: 0;
+}
+
+.olang-hero .hero-terminal::before {
+  content: "";
+  position: absolute;
+  inset: -12% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 45%, var(--accent-shadow), transparent 70%);
+  opacity: 0.35;
+  filter: blur(24px);
+}
+
+.olang-hero .hero-terminal .terminal {
+  border-color: var(--border-strong);
+}

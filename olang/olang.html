@@ -1,1 +1,77 @@
-<h1>It's Not Ready !</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olang — ODS</title>
+  <meta name="description" content="Olang — the language being built for ODS-OS. Still pre-MVP, not ready yet.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="olang.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">ODS<span>.</span></a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../archive/arch.html">Archive</a>
+        <a href="../contribute/contri.html">Contribute</a>
+        <a href="olang.html" class="active">Olang</a>
+        <a href="../os_download/os_download.html">Download</a>
+        <a href="../target/trget.html">Roadmap</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero olang-hero">
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="badge badge-warning">pre-MVP</span>
+          <h1>It's Not Ready <span class="gradient-text">!</span></h1>
+          <p class="lead">Olang is the language being built for ODS-OS. It is still in development and has no usable release yet. Documentation and a language reference will arrive with the first release.</p>
+          <div class="hero-actions">
+            <a href="../target/trget.html" class="btn btn-primary">See the roadmap</a>
+            <a href="../index.html" class="btn btn-ghost">Back to home</a>
+          </div>
+        </div>
+
+        <div class="hero-terminal reveal" style="--reveal-delay: 120ms">
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dot red"></div>
+              <div class="terminal-dot yellow"></div>
+              <div class="terminal-dot green"></div>
+              <div class="terminal-title">olang — status</div>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> <span class="command">olang --version</span></div>
+              <div class="output">No release available yet.</div>
+              <div class="output">Stage: pre-MVP development</div>
+              <div class="output"></div>
+              <div><span class="prompt">$</span> <span class="cursor"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">ODS<span>.</span></a>
+      </div>
+      <p>ODS is open source software, released under the MIT License.</p>
+    </div>
+  </footer>
+</body>
+</html>
