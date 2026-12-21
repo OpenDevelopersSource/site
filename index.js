@@ -15,8 +15,8 @@
   }
 
   var start = null;
-  var delay = 600;
-  var perChar = 60;
+  var delay = 650;
+  var perChar = 52;
   var hideAt = null;
 
   var typeFrame = function (now) {

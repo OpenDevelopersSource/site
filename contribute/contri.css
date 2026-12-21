@@ -17,14 +17,17 @@
   flex-direction: column;
   gap: var(--space-md);
   padding: clamp(1.5rem, 2.6vw, 2.25rem);
-  background: var(--glass-bg);
+  background-color: var(--glass-bg);
+  background-image: radial-gradient(460px circle at var(--mx, 50%) var(--my, -20%), var(--spot), transparent 64%),
+    linear-gradient(180deg, var(--card-sheen), transparent 45%);
   border: 1px solid var(--glass-edge);
   border-radius: var(--radius-lg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
+  transition: border-color 0.35s var(--ease), box-shadow 0.4s var(--ease), transform 0.5s var(--ease-out),
+    background-color 0.35s var(--ease);
 }
 
 .path-card::before {
@@ -35,13 +38,17 @@
   right: 12%;
   height: 1px;
   background: var(--accent-gradient);
-  opacity: 0.5;
+  background-size: 200% 100%;
+  opacity: 0.55;
+  box-shadow: 0 0 16px var(--accent-shadow);
+  animation: line-sheen 6s ease-in-out infinite alternate;
 }
 
 .path-card:hover {
   border-color: var(--glass-edge-hover);
-  box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
-  transform: translateY(-2px);
+  background-color: var(--glass-hover);
+  box-shadow: var(--shadow-md), var(--hover-glow), inset 0 1px 0 var(--glass-highlight);
+  transform: translate3d(0, -5px, 0);
 }
 
 .path-icon {

@@ -3,8 +3,8 @@
    Loaded in <head> of every page, without defer, so the theme is set before
    first paint (no flash of the wrong theme).
    Theme order of preference: saved choice → system preference → dark.
-   Also handles: mobile nav toggle, scroll-reveal animation and the header
-   glass state on scroll.
+   Also handles: mobile nav toggle, scroll-reveal animation, the header
+   glass state on scroll, and the soft pointer light / card spotlight.
    ========================================================================== */
 
 (function () {
@@ -150,10 +150,24 @@
     }
   }
 
-  /* 5. scroll reveal */
+  /* 5. scroll reveal, with a small stagger for groups */
   function setupReveal() {
     var items = document.querySelectorAll('.reveal');
     if (!items.length) return;
+
+    Array.prototype.forEach.call(items, function (item) {
+      if (item.style.getPropertyValue('--reveal-delay')) return;
+      var parent = item.parentElement;
+      if (!parent) return;
+      var group = parent.querySelectorAll('.reveal');
+      var siblings = [];
+      Array.prototype.forEach.call(group, function (node) {
+        if (node.parentElement === parent) siblings.push(node);
+      });
+      if (siblings.length < 2) return;
+      var index = siblings.indexOf(item);
+      item.style.setProperty('--reveal-delay', Math.min(index, 6) * 75 + 'ms');
+    });
 
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || typeof IntersectionObserver !== 'function') {
@@ -172,11 +186,82 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
     );
 
     Array.prototype.forEach.call(items, function (item) {
       observer.observe(item);
+    });
+  }
+
+  /* 5b. soft light that follows the pointer, and a spotlight on cards */
+  function setupLighting() {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduce || !fine) return;
+
+    var light = document.createElement('div');
+    light.className = 'pointer-light';
+    light.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(light);
+
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    var shown = false, frame = 0;
+    var card = null;
+    var heroTerminals = document.querySelectorAll('.hero-terminal');
+
+    function tick() {
+      frame = 0;
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      light.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - cx) > 0.6 || Math.abs(ty - cy) > 0.6) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function onMove(event) {
+      tx = event.clientX;
+      ty = event.clientY;
+      if (!shown) {
+        shown = true;
+        cx = tx;
+        cy = ty;
+        light.style.opacity = '1';
+      }
+      if (!frame) frame = window.requestAnimationFrame(tick);
+
+      /* spotlight inside the hovered card */
+      var target = event.target && event.target.closest
+        ? event.target.closest('.card, .path-card, .status-card, .package-row, .user-info')
+        : null;
+      if (target !== card) {
+        if (card) {
+          card.style.removeProperty('--mx');
+          card.style.removeProperty('--my');
+        }
+        card = target;
+      }
+      if (card) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (event.clientX - rect.left).toFixed(0) + 'px');
+        card.style.setProperty('--my', (event.clientY - rect.top).toFixed(0) + 'px');
+      }
+
+      /* gentle parallax on the hero terminal */
+      var vw = window.innerWidth || 1;
+      var vh = window.innerHeight || 1;
+      var px = ((tx / vw) - 0.5) * 16;
+      var py = ((ty / vh) - 0.5) * 12;
+      Array.prototype.forEach.call(heroTerminals, function (el) {
+        el.style.setProperty('--parallax-x', px.toFixed(1) + 'px');
+        el.style.setProperty('--parallax-y', py.toFixed(1) + 'px');
+      });
+    }
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', function () {
+      light.style.opacity = '0';
     });
   }
 
@@ -207,6 +292,7 @@
     setupNav();
     setupReveal();
     setupHeaderScroll();
+    setupLighting();
   }
 
   if (document.readyState === 'loading') {

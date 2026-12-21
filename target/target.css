@@ -8,7 +8,9 @@
   overflow-x: auto;
   border: 1px solid var(--glass-edge);
   border-radius: var(--radius-lg);
-  background: var(--glass-bg);
+  background-color: var(--glass-bg);
+  background-image: radial-gradient(520px circle at 50% 0%, var(--spot), transparent 68%),
+    linear-gradient(180deg, var(--card-sheen), transparent 22%);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
@@ -45,7 +47,7 @@
 }
 
 .roadmap-table tbody tr {
-  transition: background-color 0.18s ease;
+  transition: background-color 0.25s var(--ease);
 }
 
 .roadmap-table tbody tr:last-child td {
@@ -53,7 +55,8 @@
 }
 
 .roadmap-table tbody tr:hover {
-  background: var(--surface-hover);
+  background-color: var(--glass-hover);
+  background-image: linear-gradient(90deg, transparent, var(--spot), transparent);
 }
 
 .component-name {
