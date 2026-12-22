@@ -53,10 +53,10 @@
       descTd.textContent = entry.description || '';
 
       var statusTd = document.createElement('td');
-      var statusKey = (entry.status || 'planned').toLowerCase();
+      var statusKey = String(entry.status || 'planned').trim().toLowerCase();
       var badge = document.createElement('span');
       badge.className = 'badge' + (STATUS_CLASSES[statusKey] ? ' ' + STATUS_CLASSES[statusKey] : '');
-      badge.textContent = STATUS_LABELS[statusKey] || statusKey;
+      badge.textContent = STATUS_LABELS[statusKey] || statusKey.charAt(0).toUpperCase() + statusKey.slice(1);
       statusTd.appendChild(badge);
 
       tr.appendChild(nameTd);

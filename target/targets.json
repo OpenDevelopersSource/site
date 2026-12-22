@@ -1,37 +1,32 @@
 [
   {
     "name": "O-lang",
-    "description": "For ODS-os MVP we are Stopped, but O-lang Its compiler and have 4 backend's : 1-LLVM 2-MLIR 3-JIT 4-Interpreter and also Its minimal lang and memory safe like rust but you just write the 'blocked' and have UI Framework like SwiftUI.",
-    "status": "Planned"
+    "description": "O-lang is the language for ODS-OS. Work on it for the MVP is stopped for now. It has a compiler with four backends: LLVM, MLIR, JIT and an interpreter. It is a minimal, memory-safe language like Rust, with a UI framework like SwiftUI.",
+    "status": "stopped"
   },
   {
     "name": "Biki",
-    "description": "It's AI Core for ODS-os and have Orb and don't have ChatBox and Biki work this : STT->Model->TTS and Biki can the search and have System control.",
+    "description": "Biki is the AI core for ODS-OS. It has an orb and no chat box. Biki works in three steps: speech to text, then the model, then text to speech. It can search and control the system.",
     "status": "in-progress"
   },
   {
     "name": "6.7",
-    "description": "Six Seven It's the Desktop Shell.",
-    "status": "Planned"
+    "description": "6.7 (Six Seven) is the desktop shell for ODS-OS.",
+    "status": "planned"
   },
   {
     "name": "Ycode",
-    "description": "It's the IDE for ODS-os and Developers building on ODS-os and all ODS-os Developer can use it and in the Ycode you can Drag & Drop the UI like Xcode and have MPS or Meta Programming System.",
-    "status": "Planned"
+    "description": "Ycode is the IDE for ODS-OS and for developers who build on ODS-OS. All ODS-OS developers can use it. In Ycode you can drag and drop the UI like in Xcode. It also has MPS (Meta Programming System).",
+    "status": "planned"
   },
   {
     "name": "Msh",
-    "description":"Msh or Monkey Shell it's Alternative for all shell for example : Bash,Zsh and Fish.",
-    "status": "Planned"
-  },
-    {
-    "name": "Msh",
-    "description":"Msh or Monkey Shell it's Alternative for all shell for example : Bash,Zsh and Fish.",
-    "status": "Planned"
+    "description": "Msh (Monkey Shell) is a shell that can replace Bash, Zsh and Fish.",
+    "status": "planned"
   },
   {
-   "name": "libsixseven",
-   "description":"ODS UI Toolkit, write with Rust and engine base is Slint",
-   "status": "Done"
-}
+    "name": "libsixseven",
+    "description": "libsixseven is the ODS UI toolkit. It is written in Rust and its engine is based on Slint.",
+    "status": "done"
+  }
 ]
