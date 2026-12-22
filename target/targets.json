@@ -23,5 +23,15 @@
     "name": "Msh",
     "description":"Msh or Monkey Shell it's Alternative for all shell for example : Bash,Zsh and Fish.",
     "status": "Planned"
+  },
+    {
+    "name": "Msh",
+    "description":"Msh or Monkey Shell it's Alternative for all shell for example : Bash,Zsh and Fish.",
+    "status": "Planned"
+  },
+  {
+   "name": "libsixseven",
+   "description":"ODS UI Toolkit, write with Rust and engine base is Slint",
+   "status": "Done"
   }
 ]
