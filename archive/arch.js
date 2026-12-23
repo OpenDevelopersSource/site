@@ -1,121 +1,437 @@
+/*
+ * ODS package archive — live list from GitHub Releases.
+ *
+ * DATA SOURCE:
+ *   https://api.github.com/repos/OpenDevelopersSource/packages/releases?per_page=100
+ *
+ * Packages live in the Releases section of the OpenDevelopersSource/packages
+ * repository. To publish a package, create a GitHub Release there with a
+ * title, a tag (the version), and a description. Add files to the release if
+ * you want download links on the card. The site reads that list by itself;
+ * no file in this site repo needs an edit.
+ *
+ * Mapping:
+ *   release title       -> package name
+ *   tag_name            -> version
+ *   body                -> description
+ *   published_at        -> date
+ *   prerelease / draft  -> status badge
+ *   html_url            -> release link
+ *   assets              -> asset file names, sizes and download links
+ *
+ * archive.json next to this page is only an offline fallback. It is read
+ * only when the GitHub request fails, and it never replaces the live list.
+ */
 (function () {
-  // CONFIG: URL to the archive JSON file. Relative path works when the JSON
-  // is hosted alongside this page (same site). Change to absolute URL if needed.
-  const ARCHIVE_URL = "archive.json";
+  var RELEASES_API = 'https://api.github.com/repos/OpenDevelopersSource/packages/releases?per_page=100';
+  var RELEASES_PAGE = 'https://github.com/OpenDevelopersSource/packages/releases';
+  var FALLBACK_URL = 'archive.json';
 
-  const searchInput = document.getElementById('search');
-  const packageList = document.getElementById('package-list');
-  const resultCount = document.getElementById('result-count');
-  const emptyState = document.getElementById('archive-empty');
+  var searchInput = document.getElementById('search');
+  var packageList = document.getElementById('package-list');
+  var resultCount = document.getElementById('result-count');
+  var emptyState = document.getElementById('archive-empty');
+  var loadingState = document.getElementById('archive-loading');
+  var errorState = document.getElementById('archive-error');
+  var errorText = document.getElementById('archive-error-text');
+  var retryButton = document.getElementById('archive-retry');
+  var notice = document.getElementById('archive-notice');
 
   if (!packageList) return;
 
-  function renderEmpty(message) {
-    packageList.innerHTML = '';
-    packageList.style.display = 'none';
-    if (emptyState) {
-      emptyState.style.display = '';
-      emptyState.querySelector('p').textContent = message;
+  var hasCards = false;
+
+  function setHidden(el, hidden) {
+    if (!el) return;
+    el.hidden = hidden;
+    el.style.display = hidden ? 'none' : '';
+  }
+
+  function clean(value) {
+    if (value === null || value === undefined) return '';
+    return String(value).trim();
+  }
+
+  function safeUrl(value) {
+    var url = clean(value);
+    if (/^https?:\/\//i.test(url)) return url;
+    if (/^\.{0,2}\/[^/]/.test(url)) return url;
+    return '';
+  }
+
+  function formatDate(value) {
+    var raw = clean(value);
+    if (!raw) return '';
+    var date;
+    var dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (dateOnly) {
+      date = new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]));
+    } else {
+      date = new Date(raw);
+    }
+    if (isNaN(date.getTime())) return raw;
+    try {
+      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) {
+      return date.toISOString().slice(0, 10);
     }
   }
 
-  function renderPackages(packages) {
+  function formatSize(bytes) {
+    var n = Number(bytes);
+    if (!isFinite(n) || n <= 0) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
+    return (n / (1024 * 1024)).toFixed(1).replace(/\.0$/, '') + ' MB';
+  }
+
+  function formatVersion(version) {
+    var v = clean(version);
+    if (!v) return '';
+    if (/^[vV]/.test(v)) return v;
+    if (/^\d/.test(v)) return 'v' + v;
+    return v;
+  }
+
+  function normalizeAsset(asset) {
+    if (!asset || typeof asset !== 'object') return null;
+    var url = safeUrl(asset.browser_download_url || asset.download_url || asset.url);
+    if (!url) return null;
+    var name = clean(asset.name || asset.label) || url.split('/').pop().split('?')[0] || 'download';
+    var size = formatSize(asset.size);
+    return { name: name, size: size, url: url };
+  }
+
+  function normalizeRelease(release) {
+    if (!release || typeof release !== 'object') return null;
+    if (!release.tag_name && !release.name && !release.html_url) return null;
+
+    var tag = clean(release.tag_name || release.tag);
+    var title = clean(release.name) || tag || 'Untitled release';
+    var body = typeof release.body === 'string' ? release.body.trim() : '';
+    var date = clean(release.published_at || release.created_at);
+    var assets = Array.isArray(release.assets)
+      ? release.assets.map(normalizeAsset).filter(Boolean)
+      : [];
+    var url = safeUrl(release.html_url) || (tag ? RELEASES_PAGE + '/tag/' + encodeURIComponent(tag) : RELEASES_PAGE);
+
+    var status;
+    if (release.draft) {
+      status = { label: 'Draft', cls: 'badge-stopped' };
+    } else if (release.prerelease) {
+      status = { label: 'Pre-release', cls: 'badge-warning' };
+    } else {
+      status = { label: 'Release', cls: 'badge-success' };
+    }
+
+    return {
+      name: title,
+      version: tag,
+      description: body,
+      date: date,
+      dateKind: release.published_at ? 'Published' : 'Created',
+      status: status,
+      url: url,
+      assets: assets
+    };
+  }
+
+  // Fallback file shape: a list of simple package objects.
+  function normalizeFallback(item) {
+    if (!item || typeof item !== 'object') return null;
+    var name = clean(item.name || item.title);
+    var url = safeUrl(item.html_url || item.url || item.download_url || item.link);
+    if (!name && !url) return null;
+    var status = clean(item.status || item.state);
+    return {
+      name: name || 'Unknown package',
+      version: clean(item.version || item.tag_name || item.tag),
+      description: clean(item.description || item.desc || item.body),
+      date: clean(item.published_at || item.date),
+      dateKind: 'Published',
+      status: status ? { label: status, cls: '' } : null,
+      url: url || RELEASES_PAGE,
+      assets: []
+    };
+  }
+
+  function renderCards(packages, options) {
+    options = options || {};
+    hideState(loadingState);
+    hideState(errorState);
+
+    var list = packages.slice().sort(function (a, b) {
+      var ta = Date.parse(a.date) || 0;
+      var tb = Date.parse(b.date) || 0;
+      return tb - ta;
+    });
+
     packageList.innerHTML = '';
 
-    if (!Array.isArray(packages) || packages.length === 0) {
+    if (!list.length) {
+      hasCards = false;
       renderEmpty('No packages published yet.');
       if (resultCount) resultCount.textContent = '0 packages';
+      if (searchInput) {
+        searchInput.disabled = true;
+        searchInput.value = '';
+      }
+      if (notice) setHidden(notice, true);
       return;
     }
 
-    packages.forEach(function (pkg) {
-      const row = document.createElement('div');
-      row.className = 'package-row';
-      row.setAttribute('data-name', pkg.name || '');
-      row.setAttribute('data-version', pkg.version || '');
-
-      const nameCol = document.createElement('div');
-      nameCol.className = 'package-name';
-      nameCol.textContent = pkg.name || 'Unknown';
-
-      const versionCol = document.createElement('div');
-      versionCol.className = 'package-version';
-      versionCol.textContent = pkg.version || '';
-
-      const linkCol = document.createElement('div');
-      linkCol.className = 'package-link';
-      const link = document.createElement('a');
-      link.href = pkg.download_url || '#';
-      link.textContent = 'Download';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      linkCol.appendChild(link);
-
-      row.appendChild(nameCol);
-      row.appendChild(versionCol);
-      row.appendChild(linkCol);
-      packageList.appendChild(row);
+    hasCards = true;
+    list.forEach(function (pkg) {
+      packageList.appendChild(buildCard(pkg));
     });
 
-    if (emptyState) emptyState.style.display = 'none';
-    packageList.style.display = '';
+    if (notice) {
+      if (options.notice) {
+        notice.textContent = options.notice;
+        setHidden(notice, false);
+      } else {
+        setHidden(notice, true);
+      }
+    }
+    setHidden(emptyState, true);
+    setHidden(packageList, false);
+    if (searchInput) {
+      searchInput.disabled = false;
+      searchInput.value = '';
+    }
+    filterPackages();
+  }
 
-    if (searchInput) filterPackages();
+  function buildCard(pkg) {
+    var card = document.createElement('article');
+    card.className = 'package-row';
+    card.setAttribute('data-name', pkg.name);
+    card.setAttribute('data-version', pkg.version || '');
+
+    var main = document.createElement('div');
+    main.className = 'package-main';
+
+    var head = document.createElement('div');
+    head.className = 'package-head';
+
+    var nameEl = document.createElement('span');
+    nameEl.className = 'package-name';
+    nameEl.textContent = pkg.name;
+    head.appendChild(nameEl);
+
+    if (pkg.version) {
+      var versionEl = document.createElement('span');
+      versionEl.className = 'package-version';
+      versionEl.textContent = formatVersion(pkg.version);
+      head.appendChild(versionEl);
+    }
+    main.appendChild(head);
+
+    if (pkg.description) {
+      var descEl = document.createElement('p');
+      descEl.className = 'package-desc';
+      descEl.textContent = pkg.description;
+      main.appendChild(descEl);
+    }
+
+    var meta = document.createElement('div');
+    meta.className = 'package-meta';
+
+    if (pkg.status && pkg.status.label) {
+      var badge = document.createElement('span');
+      badge.className = 'badge' + (pkg.status.cls ? ' ' + pkg.status.cls : '');
+      badge.textContent = pkg.status.label;
+      meta.appendChild(badge);
+    }
+
+    if (pkg.date) {
+      var dateEl = document.createElement('span');
+      dateEl.className = 'package-date';
+      dateEl.textContent = (pkg.dateKind || 'Published') + ' ' + formatDate(pkg.date);
+      meta.appendChild(dateEl);
+    }
+
+    if (meta.childNodes.length) main.appendChild(meta);
+
+    if (pkg.assets && pkg.assets.length) {
+      var assetList = document.createElement('ul');
+      assetList.className = 'package-assets';
+      assetList.setAttribute('aria-label', 'Release files');
+      pkg.assets.forEach(function (asset) {
+        var li = document.createElement('li');
+        var link = document.createElement('a');
+        link.href = asset.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = asset.name;
+        li.appendChild(link);
+        if (asset.size) {
+          var size = document.createElement('span');
+          size.className = 'asset-size';
+          size.textContent = asset.size;
+          li.appendChild(size);
+        }
+        assetList.appendChild(li);
+      });
+      main.appendChild(assetList);
+    }
+
+    card.appendChild(main);
+
+    var links = document.createElement('div');
+    links.className = 'package-links';
+    var releaseLink = document.createElement('a');
+    releaseLink.href = safeUrl(pkg.url) || RELEASES_PAGE;
+    releaseLink.target = '_blank';
+    releaseLink.rel = 'noopener noreferrer';
+    releaseLink.textContent = 'View release';
+    links.appendChild(releaseLink);
+    card.appendChild(links);
+
+    var assetNames = (pkg.assets || []).map(function (a) { return a.name; }).join(' ');
+    var searchText = [pkg.name, pkg.version, pkg.description, pkg.status ? pkg.status.label : '', assetNames]
+      .join(' ')
+      .toLowerCase();
+    card.setAttribute('data-search', searchText);
+
+    return card;
   }
 
   function filterPackages() {
-    const rows = Array.from(packageList.querySelectorAll('.package-row'));
-    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    let visibleCount = 0;
+    var rows = Array.prototype.slice.call(packageList.querySelectorAll('.package-row'));
+    var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    var visible = 0;
 
     rows.forEach(function (row) {
-      const name = row.getAttribute('data-name') || '';
-      const version = row.getAttribute('data-version') || '';
-      const text = (name + ' ' + version).toLowerCase();
-      const match = text.indexOf(query) !== -1;
+      var text = row.getAttribute('data-search') || '';
+      var match = !query || text.indexOf(query) !== -1;
       row.style.display = match ? '' : 'none';
-      if (match) visibleCount++;
+      if (match) visible++;
     });
 
     if (resultCount) {
-      resultCount.textContent = visibleCount + ' package' + (visibleCount === 1 ? '' : 's');
+      resultCount.textContent = visible + ' package' + (visible === 1 ? '' : 's');
     }
 
     if (emptyState) {
-      emptyState.style.display = visibleCount === 0 ? '' : 'none';
-      if (visibleCount === 0) {
+      if (visible === 0) {
         emptyState.querySelector('p').textContent = 'No packages match your search.';
+        setHidden(emptyState, false);
+        setHidden(packageList, true);
+      } else {
+        setHidden(emptyState, true);
+        setHidden(packageList, false);
       }
     }
-
-    packageList.style.display = visibleCount === 0 ? 'none' : '';
   }
 
-  function loadArchive() {
-    if (searchInput) searchInput.disabled = false;
+  function renderEmpty(message) {
+    packageList.innerHTML = '';
+    setHidden(packageList, true);
+    if (emptyState) {
+      var text = emptyState.querySelector('p');
+      if (text) text.textContent = message;
+      setHidden(emptyState, false);
+    }
+  }
 
-    fetch(ARCHIVE_URL)
+  function hideState(el) {
+    if (el) setHidden(el, true);
+  }
+
+  function showLoading() {
+    renderEmpty('');
+    hideState(emptyState);
+    hideState(errorState);
+    hideState(notice);
+    if (loadingState) setHidden(loadingState, false);
+    if (resultCount) resultCount.textContent = 'Loading…';
+    if (searchInput) searchInput.disabled = true;
+  }
+
+  function showError(message) {
+    packageList.innerHTML = '';
+    hideState(packageList);
+    hideState(emptyState);
+    hideState(loadingState);
+    hideState(notice);
+    if (errorText) errorText.textContent = message;
+    if (errorState) setHidden(errorState, false);
+    if (resultCount) resultCount.textContent = '0 packages';
+    if (searchInput) {
+      searchInput.disabled = true;
+      searchInput.value = '';
+    }
+  }
+
+  function fetchReleases() {
+    var url = RELEASES_API + '&cb=' + Date.now();
+    return fetch(url, {
+      cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json' }
+    }).then(function (response) {
+      if (response.ok) {
+        return response.json().then(function (data) {
+          if (!Array.isArray(data)) throw new Error('Invalid response');
+          return data;
+        });
+      }
+      var rateLimited = response.status === 429 ||
+        (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0');
+      var error = new Error(rateLimited ? 'Rate limited' : 'HTTP ' + response.status);
+      error.rateLimited = rateLimited;
+      error.status = response.status;
+      throw error;
+    });
+  }
+
+  function loadFallback() {
+    var url = FALLBACK_URL + '?cb=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
       .then(function (response) {
-        if (!response.ok) {
-          throw new Error('HTTP ' + response.status);
-        }
+        if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
       })
       .then(function (data) {
-        if (!Array.isArray(data)) {
-          throw new Error('Invalid archive format');
-        }
-        renderPackages(data);
+        if (!Array.isArray(data)) return [];
+        return data.map(normalizeFallback).filter(Boolean);
+      });
+  }
+
+  function loadArchive() {
+    showLoading();
+
+    fetchReleases()
+      .then(function (releases) {
+        var packages = releases.map(normalizeRelease).filter(Boolean);
+        renderCards(packages);
       })
       .catch(function (error) {
-        console.error('Failed to load archive:', error);
-        renderEmpty('Unable to load package archive. Please try again later.');
-        if (resultCount) resultCount.textContent = '0 packages';
+        if (window.console && console.warn) {
+          console.warn('Package archive: live releases are not available.', error && error.message ? error.message : error);
+        }
+        loadFallback()
+          .catch(function () { return []; })
+          .then(function (saved) {
+            if (saved.length) {
+              renderCards(saved, { notice: 'Live releases are not available right now. Showing the saved list.' });
+              return;
+            }
+            if (error && error.rateLimited) {
+              showError('GitHub is limiting requests from this page right now. Please try again in a few minutes.');
+            } else {
+              showError('We could not load the package list right now. Check your connection and try again.');
+            }
+          });
       });
   }
 
   if (searchInput) {
     searchInput.addEventListener('input', filterPackages);
+  }
+
+  if (retryButton) {
+    retryButton.addEventListener('click', loadArchive);
   }
 
   loadArchive();
