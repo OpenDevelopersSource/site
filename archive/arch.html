@@ -36,9 +36,9 @@
       <div class="container">
         <div class="archive-header">
           <div class="page-head reveal">
-            <span class="badge">packages</span>
+            <span class="badge">releases</span>
             <h1>Package Archive</h1>
-            <p class="lead">No packages have been published yet. The archive will be populated once ODS-OS reaches its first release.</p>
+            <p class="lead">Packages published as releases in the ODS packages repository. The list updates by itself when a new release is published.</p>
           </div>
           <div class="archive-search reveal" style="--reveal-delay: 100ms">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -50,13 +50,19 @@
         </div>
 
         <div class="archive-meta reveal">
-          <span id="result-count">0 packages</span>
+          <span id="result-count">Loading…</span>
         </div>
 
-        <div class="package-list" id="package-list">
+        <p class="archive-notice" id="archive-notice" role="status" hidden></p>
+
+        <div class="archive-status" id="archive-loading" role="status" aria-live="polite">
+          <span class="archive-spinner" aria-hidden="true"></span>
+          <span>Loading packages…</span>
         </div>
 
-        <div class="archive-empty reveal" id="archive-empty">
+        <div class="package-list" id="package-list" hidden></div>
+
+        <div class="archive-empty reveal" id="archive-empty" hidden>
           <div class="empty-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"></path>
@@ -64,6 +70,19 @@
             </svg>
           </div>
           <p>No packages published yet.</p>
+        </div>
+
+        <div class="archive-error" id="archive-error" role="alert" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+              <path d="M10.3 3.9L2.4 17.5A1.6 1.6 0 0 0 3.8 20h16.4a1.6 1.6 0 0 0 1.4-2.5L13.7 3.9a1.6 1.6 0 0 0-2.8 0z"></path>
+            </svg>
+          </div>
+          <p id="archive-error-text">We could not load the package list right now.</p>
+          <p class="archive-error-hint" id="archive-error-hint">You can also view the releases directly on GitHub: <a href="https://github.com/OpenDevelopersSource/packages/releases" target="_blank" rel="noopener noreferrer">Open releases on GitHub</a></p>
+          <button type="button" class="btn btn-ghost" id="archive-retry">Try again</button>
         </div>
       </div>
     </section>
@@ -74,7 +93,7 @@
       <div class="footer-brand">
         <a href="../index.html" class="logo">ODS<span>.</span></a>
       </div>
-      <p>ODS package archive — no releases published yet.</p>
+      <p>ODS package archive — releases from the OpenDevelopersSource/packages repository.</p>
     </div>
   </footer>
 
