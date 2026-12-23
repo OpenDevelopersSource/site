@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI libs — ODS</title>
+  <meta name="description" content="AI libraries of ODS. The list will be added here.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    /* AI libs page only. Tokens and shared components live in shared.css. */
+    .ai-libs-intro {
+      max-width: 720px;
+    }
+
+    .ai-libs-list {
+      list-style: none;
+      margin: 0 0 var(--space-xl);
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .ai-libs-empty {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+    }
+
+    .ai-libs-empty p {
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">ODS<span>.</span></a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../archive/arch.html">Archive</a>
+        <a href="../contribute/contri.html">Contribute</a>
+        <a href="../olang/olang.html">Olang</a>
+        <a href="../os_download/os_download.html">Download</a>
+        <a href="../target/trget.html">Roadmap</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="target">
+      <div class="container">
+        <div class="page-head ai-libs-intro reveal">
+          <span class="badge">library</span>
+          <h1>AI libs</h1>
+          <p class="lead">The AI libraries of ODS will be listed here. The list is empty for now.</p>
+          <a href="../index.html" class="btn btn-ghost">Back to home</a>
+        </div>
+
+        <ul class="ai-libs-list" id="ai-libs-list" aria-label="AI libraries"></ul>
+
+        <div class="ai-libs-empty reveal">
+          <p>No AI libraries are listed yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">ODS<span>.</span></a>
+      </div>
+      <p>ODS is open source software, released under the MIT License.</p>
+    </div>
+  </footer>
+</body>
+</html>
