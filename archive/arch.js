@@ -39,7 +39,21 @@
 
   if (!packageList) return;
 
-  var hasCards = false;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealObserver = null;
+  if (!reduceMotion && typeof IntersectionObserver === 'function') {
+    revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+  }
 
   function setHidden(el, hidden) {
     if (!el) return;
@@ -169,7 +183,6 @@
     packageList.innerHTML = '';
 
     if (!list.length) {
-      hasCards = false;
       renderEmpty('No packages published yet.');
       if (resultCount) resultCount.textContent = '0 packages';
       if (searchInput) {
@@ -180,9 +193,14 @@
       return;
     }
 
-    hasCards = true;
-    list.forEach(function (pkg) {
-      packageList.appendChild(buildCard(pkg));
+    list.forEach(function (pkg, index) {
+      var card = buildCard(pkg);
+      if (revealObserver) {
+        card.classList.add('arc-reveal');
+        card.style.setProperty('--reveal-delay', Math.min(index, 6) * 70 + 'ms');
+      }
+      packageList.appendChild(card);
+      if (revealObserver) revealObserver.observe(card);
     });
 
     if (notice) {
@@ -202,56 +220,100 @@
     filterPackages();
   }
 
+  // Turn plain text into text nodes plus safe links. Line breaks stay in the
+  // text and are shown by CSS white-space: pre-line.
+  function appendLinkedText(container, text) {
+    var urlPattern = /https?:\/\/[^\s<>"']+/g;
+    var last = 0;
+    var match;
+    while ((match = urlPattern.exec(text))) {
+      if (match.index > last) {
+        container.appendChild(document.createTextNode(text.slice(last, match.index)));
+      }
+      var raw = match[0];
+      var tail = '';
+      var trailing = /[.,;:!?)\]]+$/.exec(raw);
+      if (trailing) {
+        tail = trailing[0];
+        raw = raw.slice(0, -tail.length);
+      }
+      if (raw) {
+        var link = document.createElement('a');
+        link.href = raw;
+        link.textContent = raw;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        container.appendChild(link);
+      }
+      if (tail) container.appendChild(document.createTextNode(tail));
+      last = match.index + match[0].length;
+    }
+    if (last < text.length) {
+      container.appendChild(document.createTextNode(text.slice(last)));
+    }
+  }
+
   function buildCard(pkg) {
     var card = document.createElement('article');
     card.className = 'package-row';
     card.setAttribute('data-name', pkg.name);
     card.setAttribute('data-version', pkg.version || '');
 
-    var main = document.createElement('div');
-    main.className = 'package-main';
+    var top = document.createElement('div');
+    top.className = 'package-top';
 
-    var head = document.createElement('div');
-    head.className = 'package-head';
+    var titleGroup = document.createElement('div');
+    titleGroup.className = 'package-title';
 
-    var nameEl = document.createElement('span');
+    var nameEl = document.createElement('h3');
     nameEl.className = 'package-name';
     nameEl.textContent = pkg.name;
-    head.appendChild(nameEl);
+    titleGroup.appendChild(nameEl);
 
     if (pkg.version) {
       var versionEl = document.createElement('span');
       versionEl.className = 'package-version';
       versionEl.textContent = formatVersion(pkg.version);
-      head.appendChild(versionEl);
+      titleGroup.appendChild(versionEl);
     }
-    main.appendChild(head);
-
-    if (pkg.description) {
-      var descEl = document.createElement('p');
-      descEl.className = 'package-desc';
-      descEl.textContent = pkg.description;
-      main.appendChild(descEl);
-    }
-
-    var meta = document.createElement('div');
-    meta.className = 'package-meta';
 
     if (pkg.status && pkg.status.label) {
       var badge = document.createElement('span');
       badge.className = 'badge' + (pkg.status.cls ? ' ' + pkg.status.cls : '');
       badge.textContent = pkg.status.label;
-      meta.appendChild(badge);
+      titleGroup.appendChild(badge);
     }
+    top.appendChild(titleGroup);
+
+    var links = document.createElement('div');
+    links.className = 'package-links';
+    var releaseLink = document.createElement('a');
+    releaseLink.className = 'release-link';
+    releaseLink.href = safeUrl(pkg.url) || RELEASES_PAGE;
+    releaseLink.target = '_blank';
+    releaseLink.rel = 'noopener noreferrer';
+    releaseLink.textContent = 'View release';
+    links.appendChild(releaseLink);
+    top.appendChild(links);
+
+    card.appendChild(top);
 
     if (pkg.date) {
+      var meta = document.createElement('div');
+      meta.className = 'package-meta';
       var dateEl = document.createElement('span');
       dateEl.className = 'package-date';
       dateEl.textContent = (pkg.dateKind || 'Published') + ' ' + formatDate(pkg.date);
       meta.appendChild(dateEl);
+      card.appendChild(meta);
     }
 
-    if (meta.childNodes.length) main.appendChild(meta);
+    if (pkg.description) {
+      var descEl = document.createElement('p');
+      descEl.className = 'package-desc';
+      appendLinkedText(descEl, pkg.description);
+      card.appendChild(descEl);
+    }
 
     if (pkg.assets && pkg.assets.length) {
       var assetList = document.createElement('ul');
@@ -259,34 +321,33 @@
       assetList.setAttribute('aria-label', 'Release files');
       pkg.assets.forEach(function (asset) {
         var li = document.createElement('li');
-        var link = document.createElement('a');
-        link.href = asset.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = asset.name;
-        li.appendChild(link);
+        li.className = 'asset-row';
+
+        var assetName = document.createElement('span');
+        assetName.className = 'asset-name';
+        assetName.textContent = asset.name;
+        li.appendChild(assetName);
+
         if (asset.size) {
           var size = document.createElement('span');
           size.className = 'asset-size';
           size.textContent = asset.size;
           li.appendChild(size);
         }
+
+        var download = document.createElement('a');
+        download.className = 'asset-download';
+        download.href = asset.url;
+        download.target = '_blank';
+        download.rel = 'noopener noreferrer';
+        download.setAttribute('aria-label', 'Download ' + asset.name);
+        download.textContent = 'Download';
+        li.appendChild(download);
+
         assetList.appendChild(li);
       });
-      main.appendChild(assetList);
+      card.appendChild(assetList);
     }
-
-    card.appendChild(main);
-
-    var links = document.createElement('div');
-    links.className = 'package-links';
-    var releaseLink = document.createElement('a');
-    releaseLink.href = safeUrl(pkg.url) || RELEASES_PAGE;
-    releaseLink.target = '_blank';
-    releaseLink.rel = 'noopener noreferrer';
-    releaseLink.textContent = 'View release';
-    links.appendChild(releaseLink);
-    card.appendChild(links);
 
     var assetNames = (pkg.assets || []).map(function (a) { return a.name; }).join(' ');
     var searchText = [pkg.name, pkg.version, pkg.description, pkg.status ? pkg.status.label : '', assetNames]
@@ -306,7 +367,12 @@
       var text = row.getAttribute('data-search') || '';
       var match = !query || text.indexOf(query) !== -1;
       row.style.display = match ? '' : 'none';
-      if (match) visible++;
+      if (match) {
+        visible++;
+        if (revealObserver && !row.classList.contains('is-visible')) {
+          revealObserver.observe(row);
+        }
+      }
     });
 
     if (resultCount) {
@@ -340,13 +406,17 @@
   }
 
   function showLoading() {
-    renderEmpty('');
     hideState(emptyState);
     hideState(errorState);
     hideState(notice);
+    hideState(packageList);
+    packageList.innerHTML = '';
     if (loadingState) setHidden(loadingState, false);
     if (resultCount) resultCount.textContent = 'Loading…';
-    if (searchInput) searchInput.disabled = true;
+    if (searchInput) {
+      searchInput.disabled = true;
+      searchInput.value = '';
+    }
   }
 
   function showError(message) {
@@ -426,6 +496,41 @@
       });
   }
 
+  /* gentle pointer tilt on cards (fine pointers, motion allowed) */
+  function setupTilt() {
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduceMotion || !fine) return;
+
+    packageList.addEventListener('pointermove', function (event) {
+      var card = event.target && event.target.closest ? event.target.closest('.package-row') : null;
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = (event.clientX - rect.left) / rect.width - 0.5;
+      var py = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--tilt-x', (-py * 3).toFixed(2) + 'deg');
+      card.style.setProperty('--tilt-y', (px * 3.5).toFixed(2) + 'deg');
+      card.classList.add('is-tilting');
+    });
+
+    function clearTilt(card) {
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+    }
+
+    packageList.addEventListener('pointerout', function (event) {
+      var card = event.target && event.target.closest ? event.target.closest('.package-row') : null;
+      if (!card) return;
+      if (card.contains(event.relatedTarget)) return;
+      clearTilt(card);
+    });
+
+    packageList.addEventListener('pointerleave', function () {
+      Array.prototype.forEach.call(packageList.querySelectorAll('.package-row.is-tilting'), clearTilt);
+    });
+  }
+
   if (searchInput) {
     searchInput.addEventListener('input', filterPackages);
   }
@@ -434,5 +539,6 @@
     retryButton.addEventListener('click', loadArchive);
   }
 
+  setupTilt();
   loadArchive();
 })();
