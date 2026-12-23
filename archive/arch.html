@@ -33,56 +33,99 @@
 
   <main>
     <section class="archive">
-      <div class="container">
-        <div class="archive-header">
+      <div class="archive-aurora" aria-hidden="true">
+        <span class="aurora-blob aurora-blob-1"></span>
+        <span class="aurora-blob aurora-blob-2"></span>
+        <span class="aurora-blob aurora-blob-3"></span>
+        <span class="aurora-grid"></span>
+      </div>
+
+      <div class="container archive-inner">
+        <div class="archive-hero">
           <div class="page-head reveal">
-            <span class="badge">releases</span>
-            <h1>Package Archive</h1>
+            <span class="badge archive-badge">releases</span>
+            <h1>Package <span class="gradient-text">Archive</span></h1>
             <p class="lead">Packages published as releases in the ODS packages repository. The list updates by itself when a new release is published.</p>
           </div>
-          <div class="archive-search reveal" style="--reveal-delay: 100ms">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-3.5-3.5"></path>
-            </svg>
-            <input type="text" id="search" placeholder="Search packages…" autocomplete="off" aria-label="Search packages" disabled>
-          </div>
-        </div>
 
-        <div class="archive-meta reveal">
-          <span id="result-count">Loading…</span>
+          <div class="archive-lede reveal" style="--reveal-delay: 140ms">
+            <div class="archive-search">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input type="text" id="search" placeholder="Search packages…" autocomplete="off" aria-label="Search packages" disabled>
+            </div>
+            <div class="archive-meta">
+              <span id="result-count" role="status" aria-live="polite">Loading…</span>
+            </div>
+          </div>
         </div>
 
         <p class="archive-notice" id="archive-notice" role="status" hidden></p>
 
         <div class="archive-status" id="archive-loading" role="status" aria-live="polite">
-          <span class="archive-spinner" aria-hidden="true"></span>
-          <span>Loading packages…</span>
+          <span class="sr-only">Loading packages…</span>
+          <div class="skeleton-list" aria-hidden="true">
+            <div class="skeleton-card">
+              <div class="skeleton-row">
+                <span class="skeleton-line w-40"></span>
+                <span class="skeleton-chip"></span>
+              </div>
+              <span class="skeleton-line w-75"></span>
+              <span class="skeleton-line w-55"></span>
+              <span class="skeleton-asset"></span>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-row">
+                <span class="skeleton-line w-32"></span>
+                <span class="skeleton-chip"></span>
+              </div>
+              <span class="skeleton-line w-70"></span>
+              <span class="skeleton-line w-45"></span>
+              <span class="skeleton-asset"></span>
+              <span class="skeleton-asset skeleton-asset-short"></span>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-row">
+                <span class="skeleton-line w-46"></span>
+                <span class="skeleton-chip"></span>
+              </div>
+              <span class="skeleton-line w-60"></span>
+              <span class="skeleton-line w-75"></span>
+            </div>
+          </div>
         </div>
 
         <div class="package-list" id="package-list" hidden></div>
 
-        <div class="archive-empty reveal" id="archive-empty" hidden>
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"></path>
-              <path d="M3.3 8.2L12 13l8.7-4.8M12 13v9"></path>
-            </svg>
+        <div class="archive-empty" id="archive-empty" hidden>
+          <div class="empty-art" aria-hidden="true">
+            <span class="empty-ring"></span>
+            <span class="empty-ring empty-ring-2"></span>
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"></path>
+                <path d="M3.3 8.2L12 13l8.7-4.8M12 13v9"></path>
+              </svg>
+            </div>
           </div>
           <p>No packages published yet.</p>
         </div>
 
         <div class="archive-error" id="archive-error" role="alert" hidden>
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 9v4"></path>
-              <path d="M12 17h.01"></path>
-              <path d="M10.3 3.9L2.4 17.5A1.6 1.6 0 0 0 3.8 20h16.4a1.6 1.6 0 0 0 1.4-2.5L13.7 3.9a1.6 1.6 0 0 0-2.8 0z"></path>
-            </svg>
+          <div class="error-art" aria-hidden="true">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+                <path d="M10.3 3.9L2.4 17.5A1.6 1.6 0 0 0 3.8 20h16.4a1.6 1.6 0 0 0 1.4-2.5L13.7 3.9a1.6 1.6 0 0 0-2.8 0z"></path>
+              </svg>
+            </div>
           </div>
           <p id="archive-error-text">We could not load the package list right now.</p>
           <p class="archive-error-hint" id="archive-error-hint">You can also view the releases directly on GitHub: <a href="https://github.com/OpenDevelopersSource/packages/releases" target="_blank" rel="noopener noreferrer">Open releases on GitHub</a></p>
-          <button type="button" class="btn btn-ghost" id="archive-retry">Try again</button>
+          <button type="button" class="btn btn-primary" id="archive-retry">Try again</button>
         </div>
       </div>
     </section>
