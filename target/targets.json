@@ -12,12 +12,12 @@
   {
     "name": "6.7",
     "description": "6.7 (Six Seven) is the desktop shell for ODS-OS.",
-    "status": "planned"
+    "status": "stopped"
   },
   {
     "name": "Ycode",
     "description": "Ycode is the IDE for ODS-OS and for developers who build on ODS-OS. All ODS-OS developers can use it. In Ycode you can drag and drop the UI like in Xcode. It also has MPS (Meta Programming System).",
-    "status": "planned"
+    "status": "stopped"
   },
   {
     "name": "Msh",
@@ -27,6 +27,6 @@
   {
     "name": "libsixseven",
     "description": "libsixseven is the ODS UI toolkit. It is written in Rust and its engine is based on Slint.",
-    "status": "done"
+    "status": "stopped"
   }
 ]
