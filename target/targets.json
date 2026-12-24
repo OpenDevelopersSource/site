@@ -22,7 +22,7 @@
   {
     "name": "Msh",
     "description": "Msh (Monkey Shell) is a shell that can replace Bash, Zsh and Fish.",
-    "status": "planned"
+    "status": "in-progress"
   },
   {
     "name": "libsixseven",
