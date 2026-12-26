@@ -23,10 +23,5 @@
     "name": "Msh",
     "description": "Msh (Monkey Shell) is a shell that can replace Bash, Zsh and Fish.",
     "status": "in-progress"
-  },
-  {
-    "name": "libsixseven",
-    "description": "libsixseven is the ODS UI toolkit. It is written in Rust and its engine is based on Slint.",
-    "status": "stopped"
   }
 ]
