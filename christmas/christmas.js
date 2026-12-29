@@ -5,11 +5,10 @@
    on phones). The choice is saved in localStorage ("ods-christmas-enabled").
    --------------------------------------------------------------------------
    MASTER SWITCH: set CHRISTMAS_ENABLED to false below to disable everything,
-   including the button. (فقط مقدار زیر را false کنید.)
+   including the button.
    The visitor can still turn the theme on/off with the snowflake button.
    TO REMOVE COMPLETELY: delete the christmas/ folder and remove the two lines
    that load christmas.css and christmas.js from each page.
-   (برای حذف کامل، پوشه christmas و دو خط لینک در صفحه‌ها را حذف کنید.)
    ========================================================================== */
 
 (function () {
