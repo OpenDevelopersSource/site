@@ -1,39 +1,48 @@
 /* ==========================================================================
    ODS — Christmas theme (optional, removable)
-   Everything here applies only when <html> has the class "christmas-mode",
-   which christmas.js adds. To turn it off or remove it:
+   The theme itself applies only when <html> has the class "christmas-mode",
+   which christmas.js adds (and toggles with the snowflake button).
+   The toggle button styles (.xmas-toggle) live here too, so the button stays
+   styled when the theme is off.
    - quick off: set CHRISTMAS_ENABLED = false in christmas/christmas.js
-   - full removal: delete the christmas/ folder and its two include lines
+     (or click the snowflake button in the header, in the mobile menu on phones)
+   - full removal: delete the christmas/ folder and remove the two include lines
      (christmas.css and christmas.js) from each page.
    ========================================================================== */
 
 html.christmas-mode {
-  /* festive glow tokens — dark theme */
-  --aurora-1: rgba(255, 84, 92, 0.26);
-  --aurora-2: rgba(255, 196, 104, 0.17);
-  --aurora-3: rgba(72, 205, 150, 0.13);
-  --orb-1: rgba(255, 92, 92, 0.3);
-  --orb-2: rgba(255, 200, 110, 0.22);
-  --spot: rgba(255, 190, 120, 0.17);
-  --spot-2: rgba(120, 220, 170, 0.12);
-  --glow: radial-gradient(60% 60% at 50% 0%, rgba(255, 120, 96, 0.16), transparent 70%);
-  --snow-cap: rgba(255, 255, 255, 0.9);
+  /* festive glow tokens — dark theme: deep red + warm gold + pine green */
+  --aurora-1: rgba(190, 36, 48, 0.3);
+  --aurora-2: rgba(255, 190, 96, 0.17);
+  --aurora-3: rgba(56, 188, 132, 0.11);
+  --orb-1: rgba(200, 44, 54, 0.32);
+  --orb-2: rgba(255, 196, 104, 0.22);
+  --spot: rgba(255, 196, 120, 0.17);
+  --spot-2: rgba(90, 200, 150, 0.12);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(255, 150, 110, 0.16), transparent 70%);
+  --snow-cap: rgba(255, 255, 255, 0.92);
   --snow-cap-shadow: rgba(0, 0, 0, 0.35);
-  --snow-flake: rgba(255, 255, 255, 0.92);
+  --snow-rgb: 255, 255, 255;
+  --xmas-gold: 255, 208, 128;
+  --xmas-red: 255, 104, 104;
+  --xmas-green: 112, 222, 164;
 }
 
 html.christmas-mode[data-theme="light"] {
-  --aurora-1: rgba(255, 138, 120, 0.26);
-  --aurora-2: rgba(255, 200, 110, 0.22);
-  --aurora-3: rgba(90, 200, 160, 0.16);
-  --orb-1: rgba(255, 128, 118, 0.32);
-  --orb-2: rgba(255, 206, 120, 0.26);
-  --spot: rgba(255, 190, 120, 0.2);
-  --spot-2: rgba(90, 190, 150, 0.14);
+  --aurora-1: rgba(214, 52, 58, 0.2);
+  --aurora-2: rgba(255, 190, 96, 0.26);
+  --aurora-3: rgba(56, 172, 126, 0.14);
+  --orb-1: rgba(224, 64, 68, 0.26);
+  --orb-2: rgba(255, 200, 110, 0.3);
+  --spot: rgba(255, 186, 100, 0.2);
+  --spot-2: rgba(80, 180, 140, 0.13);
   --glow: radial-gradient(60% 60% at 50% 0%, rgba(214, 72, 58, 0.08), transparent 70%);
-  --snow-cap: rgba(255, 255, 255, 1);
+  --snow-cap: #ffffff;
   --snow-cap-shadow: rgba(15, 23, 42, 0.16);
-  --snow-flake: rgba(104, 132, 172, 0.55);
+  --snow-rgb: 98, 126, 170;
+  --xmas-gold: 206, 144, 34;
+  --xmas-red: 208, 72, 62;
+  --xmas-green: 30, 148, 96;
 }
 
 /* falling snow canvas — behind the content, never blocks the pointer */
@@ -47,23 +56,84 @@ html.christmas-mode .snow-canvas {
   pointer-events: none;
 }
 
-/* snow cap on the bottom edge of the header */
+/* faint twinkling stars behind the page content */
+html.christmas-mode body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 14%, rgba(var(--xmas-gold), 0.9), transparent 70%),
+    radial-gradient(1.3px 1.3px at 22% 32%, rgba(var(--xmas-gold), 0.7), transparent 70%),
+    radial-gradient(1.8px 1.8px at 37% 9%, rgba(var(--xmas-red), 0.75), transparent 70%),
+    radial-gradient(1.2px 1.2px at 52% 24%, rgba(var(--xmas-gold), 0.8), transparent 70%),
+    radial-gradient(1.6px 1.6px at 68% 12%, rgba(var(--xmas-gold), 0.85), transparent 70%),
+    radial-gradient(1.3px 1.3px at 81% 28%, rgba(var(--xmas-green), 0.75), transparent 70%),
+    radial-gradient(1.9px 1.9px at 92% 8%, rgba(var(--xmas-gold), 0.85), transparent 70%),
+    radial-gradient(1.2px 1.2px at 61% 42%, rgba(var(--xmas-gold), 0.6), transparent 70%),
+    radial-gradient(1.5px 1.5px at 14% 52%, rgba(var(--xmas-gold), 0.65), transparent 70%),
+    radial-gradient(1.3px 1.3px at 88% 55%, rgba(var(--xmas-red), 0.6), transparent 70%);
+  opacity: 0.65;
+  animation: xmas-twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+/* gentle fairy-light dots along the top edge of the header */
+html.christmas-mode header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 39px 7px;
+  background-image:
+    radial-gradient(circle at 6px 2.5px, rgba(var(--xmas-gold), 0.95) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 19px 2.5px, rgba(var(--xmas-red), 0.9) 0 1.35px, transparent 2.35px),
+    radial-gradient(circle at 32px 2.5px, rgba(var(--xmas-green), 0.85) 0 1.2px, transparent 2.2px);
+  filter: drop-shadow(0 0 3px rgba(var(--xmas-gold), 0.55));
+  opacity: 0.8;
+  animation: xmas-light-twinkle 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-light-twinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* snow cap on the bottom edge of the header — two layers of soft drifts */
 html.christmas-mode header::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 10px;
+  height: 12px;
   pointer-events: none;
   background-image:
-    radial-gradient(11px 7px at 10px 10px, var(--snow-cap) 98%, transparent 100%),
-    radial-gradient(8px 5px at 24px 11px, var(--snow-cap) 98%, transparent 100%);
-  background-size: 32px 11px, 32px 11px;
-  background-position: 0 0, 0 0;
+    radial-gradient(13px 7px at 12px 12px, var(--snow-cap) 96%, transparent 100%),
+    radial-gradient(9px 5px at 31px 12px, var(--snow-cap) 96%, transparent 100%),
+    radial-gradient(6px 4px at 22px 12px, var(--snow-cap) 96%, transparent 100%);
+  background-size: 36px 12px;
   background-repeat: repeat-x;
   filter: drop-shadow(0 1px 1px var(--snow-cap-shadow));
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 /* small snowflake before section labels */
@@ -75,8 +145,164 @@ html.christmas-mode .section-label::before {
   opacity: 0.9;
 }
 
+/* tiny snowflake beside the hero badge */
+html.christmas-mode .hero .badge::after {
+  content: "\2744";
+  margin-left: 0.45em;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+/* ------------------------------------------------- snowflake toggle button */
+
+.xmas-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease, box-shadow 0.25s ease;
+}
+
+.xmas-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease), opacity 0.18s ease;
+}
+
+.xmas-toggle-label,
+.xmas-toggle-state {
+  display: none;
+}
+
+.xmas-toggle:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.xmas-toggle:hover svg {
+  transform: rotate(45deg);
+}
+
+.xmas-toggle:active {
+  transform: scale(0.94);
+}
+
+.xmas-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* on: warm accent, soft glow */
+.xmas-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  box-shadow: 0 0 18px -6px var(--accent-shadow);
+}
+
+/* off: calm and muted, still easy to find */
+.xmas-toggle[aria-pressed="false"] {
+  color: var(--muted);
+}
+
+.xmas-toggle[aria-pressed="false"] svg {
+  opacity: 0.7;
+}
+
+@media (max-width: 860px) {
+  /* in the mobile menu it becomes a full-width row with label and state */
+  nav .xmas-toggle {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    margin-top: 0.2rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--radius);
+    border-color: transparent;
+    background: transparent;
+    font-size: 0.98rem;
+    box-shadow: none;
+  }
+
+  nav .xmas-toggle-label {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  nav .xmas-toggle-state {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  nav .xmas-toggle[aria-pressed="true"] {
+    color: var(--accent);
+    border-color: var(--border);
+    background: var(--accent-soft);
+    box-shadow: none;
+  }
+
+  nav .xmas-toggle[aria-pressed="true"] .xmas-toggle-state {
+    color: var(--accent);
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  nav .xmas-toggle:hover {
+    background: var(--surface-hover);
+    border-color: var(--border);
+  }
+
+  nav .xmas-toggle[aria-pressed="true"]:hover {
+    background: var(--accent-soft);
+    border-color: var(--border-strong);
+  }
+
+  nav .xmas-toggle:hover svg {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.christmas-mode .snow-canvas {
+    display: none;
+  }
+
+  html.christmas-mode body::after,
+  html.christmas-mode header::before {
+    animation: none;
+  }
+}
+
+@media print {
+  .xmas-toggle {
     display: none;
   }
 }
