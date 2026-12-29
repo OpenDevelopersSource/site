@@ -1,0 +1,82 @@
+/* ==========================================================================
+   ODS — Christmas theme (optional, removable)
+   Everything here applies only when <html> has the class "christmas-mode",
+   which christmas.js adds. To turn it off or remove it:
+   - quick off: set CHRISTMAS_ENABLED = false in christmas/christmas.js
+   - full removal: delete the christmas/ folder and its two include lines
+     (christmas.css and christmas.js) from each page.
+   ========================================================================== */
+
+html.christmas-mode {
+  /* festive glow tokens — dark theme */
+  --aurora-1: rgba(255, 84, 92, 0.26);
+  --aurora-2: rgba(255, 196, 104, 0.17);
+  --aurora-3: rgba(72, 205, 150, 0.13);
+  --orb-1: rgba(255, 92, 92, 0.3);
+  --orb-2: rgba(255, 200, 110, 0.22);
+  --spot: rgba(255, 190, 120, 0.17);
+  --spot-2: rgba(120, 220, 170, 0.12);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(255, 120, 96, 0.16), transparent 70%);
+  --snow-cap: rgba(255, 255, 255, 0.9);
+  --snow-cap-shadow: rgba(0, 0, 0, 0.35);
+  --snow-flake: rgba(255, 255, 255, 0.92);
+}
+
+html.christmas-mode[data-theme="light"] {
+  --aurora-1: rgba(255, 138, 120, 0.26);
+  --aurora-2: rgba(255, 200, 110, 0.22);
+  --aurora-3: rgba(90, 200, 160, 0.16);
+  --orb-1: rgba(255, 128, 118, 0.32);
+  --orb-2: rgba(255, 206, 120, 0.26);
+  --spot: rgba(255, 190, 120, 0.2);
+  --spot-2: rgba(90, 190, 150, 0.14);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(214, 72, 58, 0.08), transparent 70%);
+  --snow-cap: rgba(255, 255, 255, 1);
+  --snow-cap-shadow: rgba(15, 23, 42, 0.16);
+  --snow-flake: rgba(104, 132, 172, 0.55);
+}
+
+/* falling snow canvas — behind the content, never blocks the pointer */
+html.christmas-mode .snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* snow cap on the bottom edge of the header */
+html.christmas-mode header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 10px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(11px 7px at 10px 10px, var(--snow-cap) 98%, transparent 100%),
+    radial-gradient(8px 5px at 24px 11px, var(--snow-cap) 98%, transparent 100%);
+  background-size: 32px 11px, 32px 11px;
+  background-position: 0 0, 0 0;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 1px 1px var(--snow-cap-shadow));
+  opacity: 0.92;
+}
+
+/* small snowflake before section labels */
+html.christmas-mode .section-label::before {
+  content: "\2744";
+  margin-right: 0.4em;
+  font-size: 0.95em;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.christmas-mode .snow-canvas {
+    display: none;
+  }
+}
