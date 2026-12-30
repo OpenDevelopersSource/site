@@ -1,0 +1,436 @@
+/* Extensions pages only. Tokens and shared components live in shared.css. */
+
+/* ------------------------------------------------------------ atmosphere */
+
+.ext-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.8rem, 4.5vw, 3.4rem) 0 0;
+}
+
+.ext-section .container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.ext-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 34rem;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 0%, #000 18%, transparent 74%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 0%, #000 18%, transparent 74%);
+}
+
+/* ------------------------------------------------------------------ head */
+
+.ext-head {
+  max-width: 760px;
+  gap: 1rem;
+  margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.ext-head h1 {
+  font-size: clamp(2.4rem, 1.4rem + 3.6vw, 3.8rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.ext-head .lead {
+  max-width: 58ch;
+}
+
+.ext-head .hero-actions {
+  margin-top: 0.35rem;
+}
+
+/* ------------------------------------------------------------- ext cards */
+
+.ext-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.ext-card {
+  position: relative;
+  min-height: 260px;
+  gap: 0.9rem;
+  padding: 1.85rem 1.75rem 3.2rem;
+}
+
+.ext-card > *:not(.ext-sheen) {
+  position: relative;
+  z-index: 1;
+}
+
+.ext-card::after {
+  right: 1.85rem;
+  bottom: 1.35rem;
+  z-index: 2;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.ext-sheen {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 45%;
+  height: 180%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, var(--glass-highlight), transparent);
+  transform: rotate(12deg) translate3d(-70%, 0, 0);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ext-card:hover .ext-sheen {
+  opacity: 0.55;
+  animation: ext-sheen-sweep 1.5s var(--ease-out);
+}
+
+@keyframes ext-sheen-sweep {
+  from {
+    transform: rotate(12deg) translate3d(-70%, 0, 0);
+  }
+  to {
+    transform: rotate(12deg) translate3d(360%, 0, 0);
+  }
+}
+
+.ext-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.ext-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  border: 1px solid var(--glass-edge);
+  color: var(--accent);
+  background-color: var(--glass-bg-soft);
+  background-image: linear-gradient(160deg, var(--accent-soft), transparent 72%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 34px -16px var(--accent-shadow);
+  transition: transform 0.5s var(--ease-spring), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.ext-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ext-card:hover .ext-icon {
+  transform: translateY(-2px) scale(1.05) rotate(-3deg);
+  border-color: var(--glass-edge-hover);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 20px 40px -14px var(--accent-shadow);
+}
+
+.ext-card .ext-tag {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background-color: var(--accent-soft);
+}
+
+.ext-card h3 {
+  font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.ext-card p {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  max-width: 42ch;
+}
+
+/* -------------------------------------------------------------- detail */
+
+.ext-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-bg-soft);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.3s var(--ease);
+}
+
+.ext-back::before {
+  content: "←";
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  transition: transform 0.3s var(--ease);
+}
+
+.ext-back:hover {
+  color: var(--text-strong);
+  border-color: var(--glass-edge-hover);
+  background: var(--surface-hover);
+  transform: translateX(-2px);
+}
+
+.ext-back:hover::before {
+  transform: translateX(-3px);
+}
+
+.ext-detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.ext-detail-head .ext-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  margin-top: 0.15rem;
+}
+
+.ext-detail-head .ext-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.ext-detail-head h1 {
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.ext-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.ext-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ext-meta-item span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.ext-meta-item strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.ext-meta-item.is-planned strong {
+  color: var(--warning);
+}
+
+.ext-meta-item.is-stopped strong {
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------- features */
+
+.ext-block {
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.ext-block-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ext-block-title::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.ext-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.ext-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.45rem 1.45rem 1.55rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  background-image: radial-gradient(360px circle at 50% -20%, var(--spot), transparent 66%),
+    linear-gradient(180deg, var(--card-sheen), transparent 52%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+  transition: border-color 0.35s var(--ease), transform 0.5s var(--ease-out), box-shadow 0.4s var(--ease);
+}
+
+.ext-feature:hover {
+  border-color: var(--glass-edge-hover);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--shadow-md), var(--hover-glow), inset 0 1px 0 var(--glass-highlight);
+}
+
+.ext-feature h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.ext-feature p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.ext-feature-num {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+/* -------------------------------------------------------------- soon box */
+
+.ext-soon {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+  padding: clamp(2.4rem, 6vw, 3.8rem) var(--space-lg);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  background-color: var(--glass-bg);
+  background-image: radial-gradient(480px circle at 50% 0%, var(--spot), transparent 66%),
+    linear-gradient(180deg, var(--card-sheen), transparent 55%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-md);
+}
+
+.ext-soon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: var(--accent-gradient);
+  background-size: 200% 100%;
+  opacity: 0.45;
+  box-shadow: 0 0 16px var(--accent-shadow);
+  animation: line-sheen 6s ease-in-out infinite alternate;
+}
+
+.ext-soon h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.8rem);
+}
+
+.ext-soon p {
+  margin: 0;
+  max-width: 48ch;
+}
+
+.ext-soon .hero-actions {
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 760px) {
+  .ext-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ext-card {
+    min-height: 0;
+    padding: 1.5rem 1.35rem 2.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ext-detail-head {
+    gap: 0.9rem;
+  }
+
+  .ext-detail-head .ext-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .ext-detail-head .ext-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ext-soon .hero-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ext-card:hover .ext-sheen,
+  .ext-soon::before {
+    animation: none !important;
+  }
+
+  .ext-card:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}

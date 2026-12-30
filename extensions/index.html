@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extensions — ODS</title>
+  <meta name="description" content="Extensions and tools for ODS-OS: Ycode, the IDE, and Msh, the shell. Still pre-MVP, no releases yet.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="extensions.css">
+  <link rel="stylesheet" href="../christmas/christmas.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">ODS<span>.</span></a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../archive/arch.html">Archive</a>
+        <a href="../contribute/contri.html">Contribute</a>
+        <a href="../olang/olang.html">Olang</a>
+        <a href="../os_download/os_download.html">Download</a>
+        <a href="../target/trget.html">Roadmap</a>
+        <a href="../ai-libs/index.html">AI libs</a>
+        <a href="index.html" class="active">Extensions</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ext-section">
+      <div class="container">
+        <div class="page-head ext-head reveal">
+          <span class="badge badge-warning">pre-MVP</span>
+          <h1>Extensions <span class="gradient-text">&amp; tools</span></h1>
+          <p class="lead">Tools built from scratch for ODS-OS and for developers who build on it. Pick one to see what it does.</p>
+        </div>
+
+        <div class="ext-grid">
+          <a href="ycode/index.html" class="card ext-card reveal">
+            <span class="ext-sheen" aria-hidden="true"></span>
+            <span class="ext-card-top">
+              <span class="ext-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9.5 13l-2 2 2 2M14.5 13l2 2-2 2"></path>
+                </svg>
+              </span>
+              <span class="badge ext-tag">IDE</span>
+            </span>
+            <h3>Ycode</h3>
+            <p>The IDE for ODS-OS, with drag-and-drop UI design and MPS (Meta Programming System).</p>
+          </a>
+
+          <a href="msh/index.html" class="card ext-card reveal">
+            <span class="ext-sheen" aria-hidden="true"></span>
+            <span class="ext-card-top">
+              <span class="ext-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                  <path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"></path>
+                </svg>
+              </span>
+              <span class="badge ext-tag">shell</span>
+            </span>
+            <h3>Msh</h3>
+            <p>Monkey Shell — a shell that can replace Bash, Zsh and Fish.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">ODS<span>.</span></a>
+      </div>
+      <p>ODS is open source software, released under the MIT License.</p>
+    </div>
+  </footer>
+  <script src="../christmas/christmas.js"></script>
+</body>
+</html>
